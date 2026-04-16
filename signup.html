@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - MyFirstApp</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 구글 폰트 적용 (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="signup-page">
+    <div class="container">
+        <div class="glass-panel">
+            <h1>계정 생성</h1>
+            <p class="subtitle">새로운 여정을 함께 시작하세요</p>
+            <form onsubmit="handleSignup(event)">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="lastName">성</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="홍" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="firstName">이름</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="길동" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">비밀번호</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirmPassword">비밀번호 확인</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required>
+                </div>
+                <div class="options">
+                    <label class="terms-checkbox">
+                        <input type="checkbox" required> 
+                        <span><a href="#">이용약관</a> 및 <a href="#">개인정보처리방침</a>에 동의합니다.</span>
+                    </label>
+                </div>
+                <button type="submit" class="primary-btn">가입하기</button>
+            </form>
+            <p class="footer-text">이미 계정이 있으신가요? <a href="login.html">로그인</a></p>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
