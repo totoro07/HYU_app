@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  email      String   @unique
+  password   String
+  name       String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  // N:M 관계 (다대다): 유저가 여러 음악을 좋아요 누를 수 있고, 음악도 여러 유저에게 좋아요 받을 수 있음
+  likedMusic Music[]  @relation("UserLikedMusic")
+}
+
+model Music {
+  id        Int      @id @default(autoincrement())
+  title     String   // 음악 제목
+  artist    String   // 아티스트 이름
+  coverUrl  String?  // 앨범 커버 이미지 URL
+  createdAt DateTime @default(now())
+  
+  // User 모델과의 관계 매핑
+  likedBy   User[]   @relation("UserLikedMusic")
+}
